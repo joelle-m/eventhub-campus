@@ -1,0 +1,66 @@
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <h1 class="title">My Profile</h1>
+    <p class="subtitle">Manage your personal information</p>
+  </div>
+</section>
+
+<!-- Toasts -->
+
+
+<section class="wrap" [class.loading]="loading()">
+  <div class="card">
+    <div class="avatar-col">
+      <div class="avatar" [style.background-image]="avatarPreview ? 'url('+avatarPreview+')' : ''">
+        <span *ngIf="!avatarPreview">{{ (form.value.name || 'U')[0] | uppercase }}</span>
+      </div>
+      <label class="btn ghost">
+        Change avatar
+        <input type="file" accept="image/*" (change)="onAvatarFile($event)" hidden>
+      </label>
+    </div>
+
+    <form class="form" [formGroup]="form" (ngSubmit)="save()">
+      <div class="row">
+        <label>Full name</label>
+        <input type="text" formControlName="name" placeholder="Your name">
+        <div class="err" *ngIf="form.controls['name'].touched && form.controls['name'].invalid">
+          Please provide your name (min. 2 chars).
+        </div>
+      </div>
+
+      <div class="row">
+        <label>Email</label>
+        <input type="email" formControlName="email" placeholder="you@example.com">
+        <div class="err" *ngIf="form.controls['email'].touched && form.controls['email'].invalid">
+          Please provide a valid email.
+        </div>
+      </div>
+
+      <div class="row">
+        <label>Role</label>
+        <input type="text" formControlName="role" placeholder="Student, Organizer, ...">
+      </div>
+
+      <div class="row">
+        <label>Bio</label>
+        <textarea rows="4" formControlName="bio" placeholder="Short bio..."></textarea>
+      </div>
+
+      <div class="row">
+        <label>Interests (comma-separated)</label>
+        <input type="text" formControlName="interests" placeholder="AI, Design, Sports">
+      </div>
+
+      <div class="actions">
+        <button type="button" class="btn ghost warning" (click)="auth.logout()">
+          Logout
+        </button>
+        <button class="btn primary" type="submit" [disabled]="saving()">
+          {{ saving() ? 'Saving…' : 'Save changes' }}
+        </button>
+      </div>
+    </form>
+  </div>
+</section>

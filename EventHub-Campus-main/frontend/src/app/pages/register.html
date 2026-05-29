@@ -1,0 +1,97 @@
+<div class="auth-layout">
+  <div class="auth-card">
+    <!-- Brand -->
+    <div class="auth-header">
+      <div class="brand">
+        <span class="brand-name">EventHub</span>
+        <span class="brand-suffix">Campus</span>
+      </div>
+      <h1 class="auth-title">Create Account</h1>
+      <p class="auth-subtitle">
+        Join your campus community to discover events and connect with others.
+      </p>
+    </div>
+
+    <form [formGroup]="form" (ngSubmit)="submit()" class="auth-form">
+      <!-- Name -->
+      <div class="form-group">
+        <label for="name">Full Name</label>
+        <div class="input-wrapper">
+          <input type="text" id="name" formControlName="name" placeholder="John Doe"
+            [class.error]="form.get('name')?.invalid && form.get('name')?.touched" />
+        </div>
+        <span class="error-msg" *ngIf="form.get('name')?.invalid && form.get('name')?.touched">
+          Please enter your full name.
+        </span>
+      </div>
+
+      <!-- Email -->
+      <div class="form-group">
+        <label for="email">University Email</label>
+        <div class="input-wrapper">
+          <input type="email" id="email" formControlName="email" placeholder="student@university.edu"
+            [class.error]="form.get('email')?.invalid && form.get('email')?.touched" />
+        </div>
+        <span class="error-msg" *ngIf="form.get('email')?.invalid && form.get('email')?.touched">
+          Please enter a valid university email.
+        </span>
+      </div>
+
+      <!-- Role Selection -->
+      <div class="form-group">
+        <label for="role">I am a...</label>
+        <div class="select-wrapper">
+          <select id="role" formControlName="role">
+            <option value="student">Am Event teilnehmen</option>
+            <option value="admin">Event veranstalten</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Password -->
+      <div class="form-group">
+        <label for="password">Password</label>
+        <div class="input-wrapper">
+          <input type="password" id="password" formControlName="password" placeholder="At least 6 characters"
+            [class.error]="form.get('password')?.invalid && form.get('password')?.touched" />
+        </div>
+        <span class="error-msg" *ngIf="form.get('password')?.invalid && form.get('password')?.touched">
+          Password must be at least 6 characters.
+        </span>
+      </div>
+
+      <!-- Confirm Password -->
+      <div class="form-group">
+        <label for="confirmPassword">Confirm Password</label>
+        <div class="input-wrapper">
+          <input type="password" id="confirmPassword" formControlName="confirmPassword"
+            placeholder="Repeat your password"
+            [class.error]="passwordsDontMatch && form.get('confirmPassword')?.touched" />
+        </div>
+        <span class="error-msg" *ngIf="passwordsDontMatch">
+          Passwords do not match.
+        </span>
+      </div>
+
+      <!-- Terms -->
+      <div class="form-check">
+        <label class="custom-checkbox">
+          <input type="checkbox" formControlName="terms" />
+          <span class="checkmark"></span>
+          <span class="label-text">I agree to the Terms of Service and Privacy Policy.</span>
+        </label>
+      </div>
+
+      <!-- Submit -->
+      <button type="submit" class="btn-primary" [disabled]="loading() || !isValid()">
+        <span *ngIf="!loading()">Sign Up</span>
+        <span *ngIf="loading()" class="loading-spinner">Creating...</span>
+      </button>
+    </form>
+
+    <div class="auth-footer">
+      Already have an account?
+      <a class="link" (click)="goToLogin()">Log in</a>
+    </div>
+  </div>
+</div>

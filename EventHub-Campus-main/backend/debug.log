@@ -1,0 +1,44 @@
+[AuthMiddleware] Token Verify Error: TokenExpiredError: jwt expired
+[AuthMiddleware] Decoded: {"id":"cmkh7y9gy0000lcewpf80teo8","name":"Test Student","email":"student_1768588537111@campus.de","role":"student","iat":1768588537,"exp":1768592137}
+[getCurrentUser] Looking for ID: cmkh7y9gy0000lcewpf80teo8
+[getCurrentUser] User FOUND: student_1768588537111@campus.de
+[AuthMiddleware] Decoded: {"id":"cmkh7t9530002od4t1l0r0i6u","name":"Alice Chen","email":"alice@campus.com","role":"student","iat":1768588808,"exp":1768592408}
+[AuthMiddleware] Decoded: {"id":"cmkh7t9530002od4t1l0r0i6u","name":"Alice Chen","email":"alice@campus.com","role":"student","iat":1768588808,"exp":1768592408}
+[AuthMiddleware] Decoded: {"id":"cmkh7t9530002od4t1l0r0i6u","name":"Alice Chen","email":"alice@campus.com","role":"student","iat":1768588808,"exp":1768592408}
+[AuthMiddleware] Decoded: {"id":"cmkh7t9530002od4t1l0r0i6u","name":"Alice Chen","email":"alice@campus.com","role":"student","iat":1768588808,"exp":1768592408}
+[AuthMiddleware] Decoded: {"id":"cmkh7t9530002od4t1l0r0i6u","name":"Alice Chen","email":"alice@campus.com","role":"student","iat":1768590165,"exp":1768593765}
+[getCurrentUser] Looking for ID: cmkh7t9530002od4t1l0r0i6u
+[getCurrentUser] User FOUND: alice@campus.com
+[AuthMiddleware] Token Verify Error: TokenExpiredError: jwt expired
+[AuthMiddleware] Decoded: {"id":"cmkjpk0ft0001qx4s3nbmfb67","name":"Sarah Johnson","email":"organizer@campus.com","role":"admin","iat":1768743646,"exp":1768747246}
+[AuthMiddleware] Decoded: {"id":"cmkjpk0ft0001qx4s3nbmfb67","name":"Sarah Johnson","email":"organizer@campus.com","role":"admin","iat":1768743646,"exp":1768747246}
+[AuthMiddleware] Token Verify Error: TokenExpiredError: jwt expired
+[AuthMiddleware] Decoded: {"id":"cmkjvbf0a0000lcr0zuzry7hv","name":"Test Student","email":"student_1768748714663@campus.de","role":"student","iat":1768748715,"exp":1768752315}
+[getCurrentUser] Looking for ID: cmkjvbf0a0000lcr0zuzry7hv
+[getCurrentUser] User FOUND: student_1768748714663@campus.de
+[AuthMiddleware] Decoded: {"id":"cmkjpk0ft0001qx4s3nbmfb67","name":"Sarah Johnson","email":"organizer@campus.com","role":"admin","iat":1768766328,"exp":1768769928}
+[getCurrentUser] Looking for ID: cmkjpk0ft0001qx4s3nbmfb67
+[getCurrentUser] User FOUND: organizer@campus.com
+[AuthMiddleware] Decoded: {"id":"cmkjpk0ft0001qx4s3nbmfb67","name":"Sarah Johnson","email":"organizer@campus.com","role":"admin","iat":1768766328,"exp":1768769928}
+[getCurrentUser] Looking for ID: cmkjpk0ft0001qx4s3nbmfb67
+[getCurrentUser] User FOUND: organizer@campus.com
+[AuthMiddleware] Decoded: {"id":"cmkjpk0ft0001qx4s3nbmfb67","name":"Sarah Johnson","email":"organizer@campus.com","role":"admin","iat":1768766328,"exp":1768769928}
+[AuthMiddleware] Decoded: {"id":"cmkjpk0ft0001qx4s3nbmfb67","name":"Sarah Johnson","email":"organizer@campus.com","role":"admin","iat":1768766328,"exp":1768769928}
+[AuthMiddleware] Decoded: {"id":"cmkjpk0ft0001qx4s3nbmfb67","name":"Sarah Johnson","email":"organizer@campus.com","role":"admin","iat":1768766328,"exp":1768769928}
+[AuthMiddleware] Decoded: {"id":"cmkjpk0ft0001qx4s3nbmfb67","name":"Sarah Johnson","email":"organizer@campus.com","role":"admin","iat":1768766328,"exp":1768769928}
+[AuthMiddleware] Decoded: {"id":"cmkjpk0ft0001qx4s3nbmfb67","name":"Sarah Johnson","email":"organizer@campus.com","role":"admin","iat":1768766328,"exp":1768769928}
+[AuthMiddleware] Decoded: {"id":"cmkjpk0ft0001qx4s3nbmfb67","name":"Sarah Johnson","email":"organizer@campus.com","role":"admin","iat":1768766328,"exp":1768769928}
+[AuthMiddleware] Decoded: {"id":"cmkjpk0ft0001qx4s3nbmfb67","name":"Sarah Johnson","email":"organizer@campus.com","role":"admin","iat":1768766328,"exp":1768769928}
+[AuthMiddleware] Decoded: {"id":"cmkjpk0ft0001qx4s3nbmfb67","name":"Sarah Johnson","email":"organizer@campus.com","role":"admin","iat":1768766328,"exp":1768769928}
+[AuthMiddleware] Decoded: {"id":"cmkjpk0ft0001qx4s3nbmfb67","name":"Sarah Johnson","email":"organizer@campus.com","role":"admin","iat":1768766328,"exp":1768769928}
+[AuthMiddleware] Decoded: {"id":"cmkjpk0ft0001qx4s3nbmfb67","name":"Sarah Johnson","email":"organizer@campus.com","role":"admin","iat":1768766328,"exp":1768769928}
+[AuthMiddleware] Decoded: {"id":"cmkjpk0ft0001qx4s3nbmfb67","name":"Sarah Johnson","email":"organizer@campus.com","role":"admin","iat":1768766328,"exp":1768769928}
+[AuthMiddleware] Token Verify Error: TokenExpiredError: jwt expired
+[AuthMiddleware] Decoded: {"id":"cmkku5vje0001qj4kmcmpq4n2","name":"Sarah Johnson","email":"organizer@campus.com","role":"admin","iat":1768818371,"exp":1768821971}
+[AuthMiddleware] Decoded: {"id":"cmkku5vje0001qj4kmcmpq4n2","name":"Sarah Johnson","email":"organizer@campus.com","role":"admin","iat":1768818371,"exp":1768821971}
+[getCurrentUser] Looking for ID: cmkku5vje0001qj4kmcmpq4n2
+[getCurrentUser] User FOUND: organizer@campus.com
+[AuthMiddleware] Decoded: {"id":"cmkku5vje0001qj4kmcmpq4n2","name":"Sarah Johnson","email":"organizer@campus.com","role":"admin","iat":1768818371,"exp":1768821971}
+[AuthMiddleware] Decoded: {"id":"cmkku5vje0001qj4kmcmpq4n2","name":"Sarah Johnson","email":"organizer@campus.com","role":"admin","iat":1768818371,"exp":1768821971}
+[AuthMiddleware] Decoded: {"id":"cmkku5vje0001qj4kmcmpq4n2","name":"Sarah Johnson","email":"organizer@campus.com","role":"admin","iat":1768818371,"exp":1768821971}
+[AuthMiddleware] Token Verify Error: TokenExpiredError: jwt expired

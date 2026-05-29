@@ -1,0 +1,49 @@
+@use '@angular/material' as mat;
+
+// ---- Couleurs (ajuste plus tard selon ton PDF) ----
+$orange-500:  #FF6B2C;
+$pink-500:    #FF4DA6;
+$purple-500:  #7B61FF;
+$blue-500:    #007BFF;
+$cyan-500:    #00C4CC;
+$navy-700:    #0B013F;
+$white:       #FFFFFF;
+
+$primary-palette: mat.define-palette(mat.$indigo-palette, $blue-500);
+$accent-palette:  mat.define-palette(mat.$orange-palette, $orange-500);
+$warn-palette:    mat.define-palette(mat.$red-palette);
+
+
+$theme: mat.define-light-theme((
+  color: (primary: $primary-palette, secondary: $accent-palette, error: $warn-palette),
+  typography: mat.define-typography-config(),
+  density: 0
+));
+
+@include mat.core();
+@include mat.all-component-themes($theme);
+
+// Variables CSS
+:root{
+  --orange:#E95610;         /* ✳️ orange plus foncé (bouton + carte) */
+  --orange-700:#CF4D0F;
+
+  --turquoise:#00C4B4;      /* ✳️ header/hero turquoise */
+  --blue:#0A3A88;           /* ✳️ bleu foncé actif */
+  --blue-700:#072A65;
+
+  --purple:#7B61FF; 
+  --pink:#FF4DA6;
+  --cyan:#00C4CC;
+  --navy:#0B013F;
+  --white:#ffffff;
+  
+  --turquoise:#00BFB3;
+  --blue:#0A3A88;
+  --orange:#E95610;
+  --orange-900:#C9480C;
+  --shadow: 0 12px 36px rgba(0,0,0,.16);
+
+
+}
+

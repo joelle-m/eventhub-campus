@@ -1,0 +1,65 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// USER MODEL
+model User {
+  id            String         @id @default(cuid())
+  email         String         @unique
+  name          String
+  passwordHash  String
+  bio           String?
+  interests     String?
+  avatarUrl     String?
+  role          String         @default("student")
+  createdEvents Event[]
+  registrations Registration[]
+}
+
+// VENUE MODEL
+model Venue {
+  id       String  @id @default(cuid())
+  name     String
+  location String
+  capacity Int
+  events   Event[]
+}
+
+// EVENT MODEL
+model Event {
+  id            String         @id @default(cuid())
+  title         String
+  category      String?
+  description   String
+  startDate     DateTime
+  endDate       DateTime
+  capacity      Int
+  tags          String[]       @default([])
+  requirements  String?
+  amenities     String?
+  imageUrl      String?
+  creator       User           @relation(fields: [creatorId], references: [id])
+  creatorId     String
+  venue         Venue          @relation(fields: [venueId], references: [id])
+  venueId       String
+  registrations Registration[]
+}
+
+// REGISTRATION MODEL (Linking table)
+model Registration {
+  id      String @id @default(cuid())
+  user    User   @relation(fields: [userId], references: [id])
+  userId  String
+  event   Event  @relation(fields: [eventId], references: [id])
+  eventId String
+
+  @@unique([userId, eventId]) // A user can only register for an event once
+}

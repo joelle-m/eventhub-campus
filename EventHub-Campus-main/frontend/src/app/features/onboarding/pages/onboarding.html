@@ -1,0 +1,103 @@
+<div class="onboarding-layout">
+    <div class="onboarding-panel">
+        <div class="onboarding-header">
+            <h1>Willkommen bei EventHub</h1>
+            <p>
+                Bitte beantworte noch kurz ein paar Fragen,
+                bevor du startest.
+            </p>
+            <span class="step-indicator">Schritt 1 von 1</span>
+        </div>
+
+        <div class="question-list">
+            <div class="question-block">
+                <h3>Wie planst du EventHub zu nutzen?</h3>
+                <label>
+                    <input type="radio" name="usage" value="events" checked />
+                    Vor allem Events verwalten
+                </label>
+                <label>
+                    <input type="radio" name="usage" value="venues" />
+                    Räume und Venues verwalten
+                </label>
+                <label>
+                    <input type="radio" name="usage" value="both" />
+                    Beides
+                </label>
+            </div>
+
+            <div class="question-block">
+                <h3>Für welche Fakultät bist du zuständig?</h3>
+                <label>
+                    <input type="radio" name="faculty" value="tech" checked />
+                    Technik / Informatik
+                </label>
+                <label>
+                    <input type="radio" name="faculty" value="business" />
+                    Wirtschaft
+                </label>
+                <label>
+                    <input type="radio" name="faculty" value="design" />
+                    Design / Medien
+                </label>
+                <label>
+                    <input type="radio" name="faculty" value="all" />
+                    Zentralverwaltung / AStA
+                </label>
+            </div>
+
+            <div class="question-block">
+                <h3>Haben Sie schon einmal Events veranstaltet?</h3>
+                <label>
+                    <input type="radio" name="experience" value="yes" />
+                    Ja
+                </label>
+                <label>
+                    <input type="radio" name="experience" value="no" />
+                    Nein
+                </label>
+            </div>
+
+            <div class="question-block">
+                <h3>Wie viele Personen helfen Ihnen bei der Planung?</h3>
+                <input type="number" class="input-field" placeholder="0" min="0" />
+            </div>
+
+            <div class="question-block">
+                <h3>Wie viele Events werden Sie dieses Jahr veranstalten?</h3>
+                <input type="number" class="input-field" placeholder="0" min="0" />
+            </div>
+
+            <div class="question-block">
+                <h3>Wie würden Sie Ihr Event beschreiben?</h3>
+                <textarea class="input-field" rows="3" placeholder="Kurze Beschreibung..."></textarea>
+            </div>
+
+            <div class="question-block">
+                <h3>Woran sind Sie interessiert? (Mehrfachauswahl möglich)</h3>
+                <label>
+                    <input type="checkbox" name="interest" value="networking" />
+                    Networking
+                </label>
+                <label>
+                    <input type="checkbox" name="interest" value="education" />
+                    Bildung & Workshops
+                </label>
+                <label>
+                    <input type="checkbox" name="interest" value="party" />
+                    Partys & Socializing
+                </label>
+                <label>
+                    <input type="checkbox" name="interest" value="culture" />
+                    Kultur & Kunst
+                </label>
+            </div>
+        </div>
+
+        <div class="onboarding-actions">
+            <button type="button" class="btn primary" (click)="finish()">
+                Fertig
+            </button>
+        </div>
+    </div>
+</div>

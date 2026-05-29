@@ -1,0 +1,88 @@
+<header class="topbar">
+  <div class="topbar-inner">
+    <a routerLink="/" class="logo-link">
+      <div class="brand-icon">
+        <mat-icon>school</mat-icon>
+      </div>
+      <div class="brand-stack">
+        <span class="brand-top">EventHub</span>
+        <span class="brand-bottom">Campus</span>
+      </div>
+    </a>
+    <nav class="main-nav">
+      <a routerLink="/home" routerLinkActive="active">Home</a>
+      <a routerLink="/events" routerLinkActive="active">Events</a>
+
+      <a routerLink="/me/registrations" routerLinkActive="active">
+        My Registrations
+      </a>
+
+      <!-- Pushed to right via CSS or flex order if needed, or keep inline -->
+
+      <!-- 🔒 Create Event (Organizer) -->
+      <!-- Show to guests (to prompt login) OR if user has permission -->
+      <a *ngIf="!auth.isLoggedIn() || auth.canCreateEvents()" routerLink="/create" routerLinkActive="active"
+        class="create-link">
+        Create
+      </a>
+
+      <!-- Profile Button / Avatar -->
+      <a routerLink="/me/profile" routerLinkActive="active" class="btn-cta">
+        Profile
+      </a>
+
+      <!--
+      <a *ngIf="!auth.isLoggedIn()" routerLink="/login" routerLinkActive="active" class="btn-cta">
+        Login
+      </a>
+      -->
+    </nav>
+  </div>
+</header>
+
+<div class="app-offset"></div>
+
+<main class="main-content">
+  <router-outlet></router-outlet>
+</main>
+
+<footer class="app-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <h2>EventHub</h2>
+      <p>The central platform for all campus events, workshops, and social gatherings. Connect, learn, and grow
+        together.</p>
+    </div>
+
+    <div class="footer-col">
+      <h4>Platform</h4>
+      <ul>
+        <li><a routerLink="/events">Browse Events</a></li>
+        <li><a routerLink="/create">Host an Event</a></li>
+        <li><a routerLink="/venues/admin">Venues</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>Support</h4>
+      <ul>
+        <li><a href="#">Help Center</a></li>
+        <li><a href="#">Guidelines</a></li>
+        <li><a href="#">Contact Us</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>Legal</h4>
+      <ul>
+        <li><a href="#">Privacy Policy</a></li>
+        <li><a href="#">Terms of Service</a></li>
+        <li><a href="#">Cookie Settings</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <p>&copy; 2025 EventHub Campus. All rights reserved.</p>
+  </div>
+</footer>

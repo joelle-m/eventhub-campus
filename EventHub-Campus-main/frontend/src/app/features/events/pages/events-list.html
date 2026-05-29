@@ -1,0 +1,65 @@
+
+<section class="hero">
+  <div class="hero-inner">
+    <h1 class="title">Discover Events</h1>
+    <p class="subtitle">Join the community, learn new skills, and meet amazing people on campus.</p>
+
+    
+    <div class="filters">
+      <div class="pill">
+        <label>Category</label>
+        <select [value]="categoryFilter" (change)="onCategoryChange($any($event.target).value)">
+          <option value="all">All</option>
+          <option>Technology</option>
+          <option>Social</option>
+          <option>Art</option>
+          <option>Science</option>
+          <option>Music</option>
+          <option>Business</option>
+          <option>Workshop</option>
+        </select>
+      </div>
+
+      <div class="pill">
+        <label>Date from</label>
+        <input type="date" [value]="dateFromFilter" (change)="onDateFromChange($any($event.target).value)">
+      </div>
+
+      <div class="pill">
+        <label>Venue</label>
+        <select [value]="venueFilter" (change)="onVenueChange($any($event.target).value)">
+          <option value="all">All Venues</option>
+          <option *ngFor="let venue of venues()" [value]="venue.id">{{ venue.name }}</option>
+        </select>
+      </div>
+
+      <button class="btn-search" (click)="applyFilters()">Search</button>
+    </div>
+  </div>
+</section>
+
+
+<section class="grid">
+  @if (!loading() && cards().length === 0) {
+  <div class="empty-state">
+    <p>No events match your filters.</p>
+  </div>
+  }
+  @for (c of cards(); track c.id) {
+  <a class="card" [routerLink]="['/events', c.id]" [class.orange]="c.variant==='orange'"
+    [class.purple]="c.variant==='purple'" [class.blue]="c.variant==='blue'" [class.teal]="c.variant==='teal'">
+    <div class="icon"></div>
+
+    <h3 class="card-title">{{ c.title }}</h3>
+    <div class="meta">
+      <span>{{ c.date }}<ng-container *ngIf="c.time">, {{ c.time }}</ng-container></span>
+      <span class="place">{{ c.place }}</span>
+    </div>
+    <p class="desc" *ngIf="c.desc">{{ c.desc }}</p>
+
+    <div class="tags">
+      <span class="tag" *ngFor="let t of c.tags">{{ t }}</span>
+    </div>
+  </a>
+  }
+</section>

@@ -1,0 +1,138 @@
+<section class="create-hero">
+  <div class="hero-inner">
+    <h1 class="title">Create Event</h1>
+    <p class="subtitle">Publish your campus event with a beautiful card and details.</p>
+  </div>
+</section>
+
+<section class="form-wrap">
+  <form [formGroup]="form" (ngSubmit)="submit()" novalidate class="form">
+
+    <!-- Left column -->
+    <div class="col">
+      <label>
+        <span class="lbl">Title</span>
+        <input formControlName="title" type="text" placeholder="Tech Conference 2025" />
+        <small class="err" *ngIf="form.get('title')?.touched && form.get('title')?.invalid">
+          Title is required (min 3 chars)
+        </small>
+      </label>
+
+      <div class="row-2">
+        <label>
+          <span class="lbl">Category</span>
+          <select formControlName="category">
+            <option>Technology</option>
+            <option>Art</option>
+            <option>Science</option>
+            <option>Music</option>
+            <option>Sports</option>
+            <option>Workshop</option>
+          </select>
+        </label>
+
+        <label>
+          <span class="lbl">Venue</span>
+          <select formControlName="venueId">
+            <option value="">Select a venue</option>
+            <option *ngFor="let venue of venues()" [value]="venue.id">
+              {{ venue.name }} – {{ venue.location }}
+            </option>
+          </select>
+          <small class="err" *ngIf="form.get('venueId')?.touched && form.get('venueId')?.invalid">
+            Venue is required
+          </small>
+        </label>
+      </div>
+
+      <div class="row-2">
+        <label>
+          <span class="lbl">Requirements</span>
+          <select formControlName="requirements">
+            <option>None</option>
+            <option>Bring your laptop</option>
+            <option>Bring ID card</option>
+            <option>Sportswear required</option>
+          </select>
+        </label>
+
+        <label>
+          <span class="lbl">Amenities</span>
+          <select formControlName="amenities">
+            <option>None</option>
+            <option>Snacks & coffee provided</option>
+            <option>Lunch provided</option>
+            <option>Dinner provided</option>
+            <option>Drinks only</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="row-2">
+        <label>
+          <span class="lbl">Date</span>
+          <input formControlName="date" type="date" />
+          <small class="err" *ngIf="form.get('date')?.touched && form.get('date')?.invalid">
+            Date is required
+          </small>
+        </label>
+
+        <label>
+          <span class="lbl">Time</span>
+          <input formControlName="time" type="time" />
+          <small class="err" *ngIf="form.get('time')?.touched && form.get('time')?.invalid">
+            Time is required
+          </small>
+        </label>
+      </div>
+
+      <div class="row-2">
+        <label>
+          <span class="lbl">End date</span>
+          <input formControlName="endDate" type="date" />
+          <small class="err" *ngIf="form.get('endDate')?.touched && form.get('endDate')?.invalid">
+            End date is required
+          </small>
+        </label>
+
+        <label>
+          <span class="lbl">End time</span>
+          <input formControlName="endTime" type="time" />
+          <small class="err" *ngIf="form.get('endTime')?.touched && form.get('endTime')?.invalid">
+            End time is required
+          </small>
+        </label>
+      </div>
+
+      <label>
+        <span class="lbl">Capacity</span>
+        <input formControlName="capacity" type="number" min="1" placeholder="Number of seats" />
+        <small class="err" *ngIf="form.get('capacity')?.touched && form.get('capacity')?.invalid">
+          Capacity must be at least 1
+        </small>
+      </label>
+
+      <label>
+        <span class="lbl">Description</span>
+        <textarea formControlName="description" rows="6"
+          placeholder="Tell attendees what to expect, agenda, etc."></textarea>
+        <small class="err" *ngIf="form.get('description')?.touched && form.get('description')?.invalid">
+          Description is required (min 10 chars)
+        </small>
+      </label>
+
+      <label>
+        <span class="lbl">Tags (comma separated)</span>
+        <input formControlName="tags" type="text" placeholder="Technology, Conference" />
+      </label>
+    </div>
+
+    <!-- Image uploader removed as per user request -->
+
+    <!-- Actions -->
+    <div class="actions">
+      <a routerLink="/events" class="btn ghost">Cancel</a>
+      <button class="btn primary" [disabled]="!isFormValid()">Publish</button>
+    </div>
+  </form>
+</section>

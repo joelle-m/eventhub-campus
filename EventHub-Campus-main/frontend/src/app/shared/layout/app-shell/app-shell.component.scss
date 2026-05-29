@@ -1,0 +1,262 @@
+:host {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background: white;
+  /* Fallback */
+}
+
+/* ===================================================
+   HEADER (Glassmorphism + Gradient Sticky)
+   =================================================== */
+.topbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  /* Glassmorphism background */
+  background: rgba(42, 15, 92, 0.85);
+  /* Dark purple base transparency */
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  color: white;
+  transition: all 0.3s ease;
+}
+
+.topbar-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+  height: 72px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* LOGO Area */
+.logo-link {
+  text-decoration: none;
+  color: inherit;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  &:hover .brand-stack {
+    opacity: 0.9;
+  }
+}
+
+.brand-icon {
+  width: 36px;
+  height: 36px;
+  background: linear-gradient(135deg, #ff7a00, #ff9e3d);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 12px rgba(255, 122, 0, 0.3);
+
+  mat-icon {
+    color: white;
+    font-size: 20px;
+    width: 20px;
+    height: 20px;
+  }
+}
+
+.brand-stack {
+  display: flex;
+  flex-direction: column;
+  line-height: 1;
+}
+
+.brand-top {
+  display: block;
+  font-family: 'Poppins', sans-serif;
+  font-weight: 800;
+  font-size: 1.25rem;
+  letter-spacing: -0.5px;
+  background: linear-gradient(90deg, #ffffff, #e0e7ff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.brand-bottom {
+  display: block;
+  font-family: 'Poppins', sans-serif;
+  font-weight: 600;
+  font-size: 0.75rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.7);
+  margin-top: 2px;
+}
+
+/* NAVIGATION */
+.main-nav {
+  display: flex;
+  gap: 8px;
+
+  a {
+    color: rgba(255, 255, 255, 0.8);
+    text-decoration: none;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 600;
+    font-size: 0.95rem;
+    padding: 8px 16px;
+    border-radius: 12px;
+    transition: all 0.2s ease;
+
+    &:hover {
+      color: white;
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    &.active {
+      color: white;
+      background: rgba(255, 255, 255, 0.15);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    &.btn-cta {
+      background: linear-gradient(90deg, #ff7a00, #ff9e3d);
+      color: white;
+      box-shadow: 0 4px 12px rgba(255, 122, 0, 0.3);
+      padding: 8px 20px;
+      margin-left: 12px;
+
+      &:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 6px 16px rgba(255, 122, 0, 0.4);
+      }
+    }
+  }
+}
+
+/* Spacer for fixed header */
+.app-offset {
+  height: 72px;
+}
+
+/* ===================================================
+   MAIN CONTENT
+   =================================================== */
+.main-content {
+  flex: 1;
+  /* Pushes footer down */
+  position: relative;
+  z-index: 1;
+}
+
+/* ===================================================
+   FOOTER (Dark minimal)
+   =================================================== */
+.app-footer {
+  background: #111827;
+  /* Near black */
+  color: #9ca3af;
+  padding: 64px 0 32px;
+  margin-top: auto;
+}
+
+.footer-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 48px;
+  margin-bottom: 48px;
+}
+
+.footer-brand h2 {
+  color: white;
+  font-family: 'Poppins', sans-serif;
+  font-weight: 800;
+  margin: 0 0 12px;
+}
+
+.footer-brand p {
+  font-size: 0.95rem;
+  line-height: 1.6;
+  max-width: 300px;
+}
+
+.footer-col h4 {
+  color: white;
+  font-family: 'Poppins', sans-serif;
+  font-weight: 700;
+  margin: 0 0 16px;
+  font-size: 1.1rem;
+}
+
+.footer-col ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.footer-col a {
+  color: inherit;
+  text-decoration: none;
+  transition: color 0.2s;
+  font-size: 0.95rem;
+
+  &:hover {
+    color: white;
+  }
+}
+
+.footer-bottom {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 32px 24px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  text-align: center;
+  font-size: 0.9rem;
+}
+
+@media (max-width: 900px) {
+  .topbar-inner {
+    padding: 0 16px;
+  }
+
+  .brand-bottom {
+    display: none;
+  }
+
+  .main-nav {
+    gap: 4px;
+
+    a {
+      padding: 8px 10px;
+      font-size: 0.85rem;
+    }
+  }
+
+  .footer-inner {
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+  }
+}
+
+@media (max-width: 600px) {
+  .footer-inner {
+    grid-template-columns: 1fr;
+  }
+
+  .main-nav {
+
+    /* Mobile nav simplification (hide text potentially) */
+    a span {
+      display: none;
+    }
+
+    /* Just show icons if we had them, otherwise text is small */
+  }
+}

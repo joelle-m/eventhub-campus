@@ -1,0 +1,121 @@
+<section class="home-hero">
+  <div class="hero-content">
+    <div class="hero-badge">Build Community</div>
+    <h1>
+      Discover Events <br />
+      <span class="text-gradient">On Your Campus</span>
+    </h1>
+    <p class="hero-desc">The ultimate platform to explore workshops, social gatherings, and tech talks occurring right
+      at your university.</p>
+
+    <div class="hero-actions">
+      <button mat-flat-button color="primary" class="btn-large" [routerLink]="['/events']">
+        Browse Events
+      </button>
+
+    </div>
+
+    <div class="hero-stats">
+      <div class="stat-item">
+        <span class="stat-num">50+</span>
+        <span class="stat-label">Events this week</span>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat-item">
+        <span class="stat-num">2k+</span>
+        <span class="stat-label">Active Students</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-graphic">
+    <!-- Abstract circular shapes or glass cards -->
+    <div class="glass-card card-1">
+      <mat-icon>event</mat-icon>
+      <span>Workshops</span>
+    </div>
+    <div class="glass-card card-2">
+      <mat-icon>groups</mat-icon>
+      <span>Networking</span>
+    </div>
+    <div class="circle-glow"></div>
+  </div>
+</section>
+
+<section class="filter-bar">
+  <mat-form-field appearance="outline" class="filter-date">
+    <mat-label>Date</mat-label>
+    <mat-date-range-input [rangePicker]="picker">
+      <input matStartDate placeholder="From" [(ngModel)]="selectedDate" />
+      <input matEndDate placeholder="To" />
+    </mat-date-range-input>
+    <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+    <mat-date-range-picker #picker></mat-date-range-picker>
+  </mat-form-field>
+
+  <mat-form-field appearance="outline" class="filter-category">
+    <mat-label>Category</mat-label>
+    <mat-select [(ngModel)]="selectedCategory">
+      <mat-option value="Technology">Technology</mat-option>
+      <mat-option value="Art">Art</mat-option>
+      <mat-option value="Culture">Culture</mat-option>
+      <mat-option value="Business">Business</mat-option>
+      <mat-option value="Sports">Sports</mat-option>
+      <mat-option value="Music">Music</mat-option>
+    </mat-select>
+  </mat-form-field>
+
+  <button mat-flat-button color="primary" class="filter-search-btn" (click)="onSearch()">
+    Search events
+  </button>
+</section>
+
+<section class="upcoming-section">
+  <h2>Upcoming Events</h2>
+
+  @if (loading()) {
+  <p>Loading events...</p>
+  } @else {
+  <div class="events-grid">
+    @for (event of upcomingEvents(); track event.id) {
+    <mat-card class="event-card" [routerLink]="['/events', event.id]" style="cursor: pointer">
+      <mat-card-header>
+        <div mat-card-avatar class="event-icon-wrapper" [ngStyle]="{
+                'background-color': event.icon === 'laptop_mac'
+                  ? '#dbeafe'
+                  : event.icon === 'palette'
+                    ? '#fee2e2'
+                    : event.icon === 'rocket_launch'
+                      ? '#fef3c7'
+                      : '#dcfce7'
+              }">
+          <mat-icon [ngStyle]="{
+                  color: event.icon === 'laptop_mac'
+                    ? '#3b82f6'
+                    : event.icon === 'palette'
+                      ? '#ef4444'
+                      : event.icon === 'rocket_launch'
+                        ? '#f59e0b'
+                        : '#22c55e'
+                }">{{ event.icon }}</mat-icon>
+        </div>
+        <mat-card-title>{{ event.title }}</mat-card-title>
+        <mat-card-subtitle>
+          {{ event.date }} <br />
+          {{ event.location }}
+        </mat-card-subtitle>
+      </mat-card-header>
+      <mat-card-content>
+        <p>{{ event.description }}</p>
+      </mat-card-content>
+    </mat-card>
+    }
+  </div>
+  }
+
+  <div class="view-more-container">
+    <button mat-flat-button color="primary" [routerLink]="['/events']">
+      View More
+    </button>
+  </div>
+</section>

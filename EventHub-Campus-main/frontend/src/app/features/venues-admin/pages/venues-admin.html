@@ -1,0 +1,97 @@
+<div class="admin-layout">
+  <header class="admin-header">
+    <h1>Venue Administration</h1>
+    <p>Manage campus venues, locations, and capacities.</p>
+  </header>
+
+  <div class="admin-content">
+    
+    <section class="card form-section">
+      <h2>Add New Venue</h2>
+      <form [formGroup]="form" (ngSubmit)="createVenue()">
+        <div class="form-group">
+          <label for="name">Venue Name</label>
+          <input id="name" type="text" formControlName="name" placeholder="e.g. Main Auditorium"
+            [class.invalid]="form.get('name')?.invalid && form.get('name')?.touched" />
+          @if(form.get('name')?.invalid && form.get('name')?.touched) {
+          <span class="error-msg">Name is required (min 2 chars)</span>
+          }
+        </div>
+
+        <div class="form-group">
+          <label for="location">Location</label>
+          <input id="location" type="text" formControlName="location" placeholder="e.g. Building A, Room 101"
+            [class.invalid]="form.get('location')?.invalid && form.get('location')?.touched" />
+          @if(form.get('location')?.invalid && form.get('location')?.touched) {
+          <span class="error-msg">Location is required (min 3 chars)</span>
+          }
+        </div>
+
+        <div class="form-group">
+          <label for="capacity">Capacity</label>
+          <input id="capacity" type="number" formControlName="capacity" min="1" placeholder="100"
+            [class.invalid]="form.get('capacity')?.invalid && form.get('capacity')?.touched" />
+          @if(form.get('capacity')?.invalid && form.get('capacity')?.touched) {
+          <span class="error-msg">Capacity must be at least 1</span>
+          }
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary" [disabled]="form.invalid || creating()">
+            @if(creating()) {
+            Creating...
+            } @else {
+            Create Venue
+            }
+          </button>
+        </div>
+
+        @if(error()) {
+        <div class="error-alert">{{ error() }}</div>
+        }
+      </form>
+    </section>
+
+    
+    <section class="card list-section">
+      <div class="list-header">
+        <h2>All Venues</h2>
+        <span class="badge">{{ venues().length }} venues</span>
+      </div>
+
+      @if(loading()) {
+      <div class="loading-state">
+        <div class="spinner"></div>
+        <p>Loading venues...</p>
+      </div>
+      } @else if(venues().length === 0) {
+      <div class="empty-state">
+        <p>No venues found. Create one to get started.</p>
+      </div>
+      } @else {
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Location</th>
+              <th>Capacity</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for(venue of venues(); track venue.id) {
+            <tr>
+              <td class="fw-bold">{{ venue.name }}</td>
+              <td>{{ venue.location }}</td>
+              <td>{{ venue.capacity }} seats</td>
+              <td><span class="status-active">Active</span></td>
+            </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+      }
+    </section>
+  </div>
+</div>

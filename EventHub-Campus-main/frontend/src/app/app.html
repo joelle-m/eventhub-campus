@@ -1,0 +1,8 @@
+<h1>Users from the Database</h1>
+<ul>
+  <li *ngFor="let user of users">
+    {{ user.name }} ({{ user.email }})
+  </li>
+</ul>
+
+<router-outlet></router-outlet>

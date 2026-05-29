@@ -1,0 +1,157 @@
+<!-- Hero Section: Orange gradient card with event details -->
+<mat-card class="hero-card">
+  @if (event(); as e) {
+  <div class="hero-content">
+    <h1 class="event-title">{{ e.title }}</h1>
+
+    <div class="event-meta">
+      <span class="meta-item">
+        <mat-icon>calendar_today</mat-icon>
+        <span>{{ formatDate(e.startDate) }}</span>
+      </span>
+      <span class="meta-item">
+        <mat-icon>place</mat-icon>
+        <span>{{ e.venue?.name || 'TBD' }}</span>
+      </span>
+      <span class="meta-item">
+        <mat-icon>sell</mat-icon>
+        <span>{{ e.category }}</span>
+      </span>
+    </div>
+
+    <p class="event-description">{{ e.description }}</p>
+  </div>
+
+  <div class="hero-actions">
+    <button mat-raised-button class="interested-button" (click)="toggleRegistration()"
+      [disabled]="registering() || (!isRegistered() && isFull())">
+      <mat-icon *ngIf="isRegistered()">check</mat-icon>
+      <mat-icon *ngIf="!isRegistered() && isFull()">block</mat-icon>
+      {{ isRegistered() ? 'Registered ✓' : (isFull() ? 'Sold Out' : 'Register') }}
+    </button>
+
+    <button mat-stroked-button color="warn" class="delete-button" *ngIf="canDeleteEvent()" (click)="deleteEvent()"
+      [disabled]="deleting()">
+      <mat-icon>delete</mat-icon>
+      Delete
+    </button>
+  </div>
+  }
+</mat-card>
+
+<!-- Tabs Section: Feed and Details -->
+<mat-tab-group class="content-tabs" animationDuration="300ms">
+  <!-- Feed Tab -->
+  <mat-tab label="Feed">
+    <div class="feed-container">
+      <div class="feed-composer" *ngIf="canInteract(); else signInPrompt">
+        <textarea placeholder="Share an update or ask a question..." [value]="newComment()"
+          (input)="newComment.set($any($event.target).value)"></textarea>
+        <button mat-raised-button color="primary" (click)="submitComment()" [disabled]="!newComment().trim()">
+          Post
+        </button>
+      </div>
+      <ng-template #signInPrompt>
+        <div class="feed-composer disabled">
+          <p>Please sign in to comment.</p>
+        </div>
+      </ng-template>
+
+      <!-- Feed Items -->
+      @for (item of feedItems(); track item.id) {
+      <div class="feed-item" [class.feed-announcement]="item.type === 'announcement'"
+        [class.feed-comment]="item.type === 'comment'">
+
+        <div class="feed-header">
+          <div class="feed-user">
+            <!-- Avatar -->
+            <div class="avatar" [style.background-color]="item.type === 'announcement' ? '#3b82f6' : '#14b8a6'">
+              <mat-icon *ngIf="item.type === 'announcement' && item.icon">{{ item.icon }}</mat-icon>
+              <span *ngIf="item.type === 'comment'">{{ getAvatarInitial(item.author) }}</span>
+            </div>
+
+            <div class="user-info">
+              <strong class="author-name">{{ item.author }}</strong>
+              <span class="time-ago">{{ item.time }}</span>
+            </div>
+          </div>
+
+          <!-- Actions (likes & replies) -->
+          <div class="feed-actions" *ngIf="item.type === 'comment'">
+            <span class="action-item">
+              <mat-icon>favorite</mat-icon>
+              <span>{{ item.likes }}</span>
+            </span>
+            <span class="action-item">
+              <mat-icon>chat_bubble</mat-icon>
+              <span>{{ item.replies.length }}</span>
+            </span>
+          </div>
+        </div>
+
+        <p class="feed-content">{{ item.content }}</p>
+
+        <div class="feed-footer">
+          <button mat-button class="like-btn" (click)="togglePostLike(item.id)">
+            <mat-icon>{{ item.likedByUser ? 'favorite' : 'favorite_border' }}</mat-icon>
+            <span>{{ item.likes }}</span>
+          </button>
+        </div>
+
+        <div class="feed-replies">
+          <div class="reply" *ngFor="let reply of item.replies">
+            <div class="reply-header">
+              <strong>{{ reply.author }}</strong>
+              <span>{{ reply.time }}</span>
+            </div>
+            <p>{{ reply.content }}</p>
+            <button mat-button class="like-btn small" (click)="toggleReplyLike(item.id, reply.id)">
+              <mat-icon>{{ reply.likedByUser ? 'favorite' : 'favorite_border' }}</mat-icon>
+              <span>{{ reply.likes }}</span>
+            </button>
+          </div>
+
+          <div class="reply-composer" *ngIf="canInteract()">
+            <input type="text" placeholder="Write a reply..." [value]="replyDrafts()[item.id] || ''"
+              (input)="updateReplyDraft(item.id, $any($event.target).value)" />
+            <button mat-stroked-button color="primary" (click)="submitReply(item.id)"
+              [disabled]="!(replyDrafts()[item.id] || '').trim()">
+              Reply
+            </button>
+          </div>
+          <div class="reply-composer disabled" *ngIf="!canInteract()">
+            <p>Sign in to reply.</p>
+          </div>
+        </div>
+      </div>
+      }
+    </div>
+  </mat-tab>
+
+  <!-- Details Tab -->
+  <mat-tab label="Details">
+    <div class="details-container">
+      <h3>Event Details</h3>
+      @if (event(); as e) {
+      <ul class="details-list">
+        <li>
+          <mat-icon>schedule</mat-icon>
+          <span>Starts at {{ formatTime(e.startDate) }} on {{ formatDate(e.startDate) }}</span>
+        </li>
+        <li *ngIf="e.requirements">
+          <mat-icon>{{ getRequirementIcon(e.requirements) }}</mat-icon>
+          <span>{{ e.requirements }}</span>
+        </li>
+        <li *ngIf="e.amenities">
+          <mat-icon>{{ getAmenityIcon(e.amenities) }}</mat-icon>
+          <span>{{ e.amenities }}</span>
+        </li>
+        <li>
+          <mat-icon>people</mat-icon>
+          <span>Limited seats available</span>
+        </li>
+      </ul>
+      }
+    </div>
+  </mat-tab>
+</mat-tab-group>

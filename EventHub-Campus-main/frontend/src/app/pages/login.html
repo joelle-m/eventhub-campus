@@ -1,0 +1,74 @@
+<div class="auth-layout">
+  <div class="auth-panel">
+    <!-- Brand / Logo -->
+    <div class="auth-brand">
+      <!--<div class="brand-logo-circle">EH</div>-->
+      <div class="brand-text">
+        <span class="brand-top">EventHub</span>
+        <span class="brand-bottom">Campus</span>
+      </div>
+    </div>
+
+    <!-- Titre -->
+    <h1 class="auth-title">Willkommen </h1>
+    <p class="auth-subtitle">
+      Melde dich an, um Events zu entdecken oder deine eigenen Veranstaltungen zu organisieren.
+    </p>
+
+    <!-- FORMULAIRE : ngSubmit appelle submit() -->
+    <form [formGroup]="form" (ngSubmit)="submit()" class="auth-form">
+      <label class="field">
+        <span class="field-label">E-Mail-Adresse</span>
+        <input type="email" formControlName="email" placeholder="name@hochschule.de"
+          [class.field-invalid]="form.get('email')?.invalid && form.get('email')?.touched" />
+        <span class="field-error" *ngIf="form.get('email')?.invalid && form.get('email')?.touched">
+          Bitte gib eine gültige E-Mail-Adresse ein.
+        </span>
+      </label>
+
+      <label class="field">
+        <span class="field-label">Passwort</span>
+        <input type="password" formControlName="password" placeholder="Dein Passwort"
+          [class.field-invalid]="form.get('password')?.invalid && form.get('password')?.touched" />
+        <span class="field-error" *ngIf="form.get('password')?.invalid && form.get('password')?.touched">
+          Bitte gib dein Passwort ein.
+        </span>
+      </label>
+
+      <label class="checkbox">
+        <input type="checkbox" formControlName="terms" />
+        <span>Ich akzeptiere die Nutzungsbedingungen.</span>
+      </label>
+
+      <!-- 🔥 Ce bouton déclenche submit() via ngSubmit -->
+      <button type="submit" class="btn primary" [disabled]="loading() || !isValid()">
+        <span *ngIf="!loading()">Weiter</span>
+        <span *ngIf="loading()">Wird geladen…</span>
+      </button>
+    </form>
+
+    <!-- Divider -->
+    <div class="divider">
+      <span>oder weiter mit</span>
+    </div>
+
+    <!-- Boutons sociaux : appels TS oauth(...) -->
+    <div class="social-buttons">
+      <button type="button" class="btn outline" (click)="oauth('google')">
+        <span class="social-icon">G</span>
+        <span>Weiter mit Google</span>
+      </button>
+
+      <button type="button" class="btn outline" (click)="oauth('facebook')">
+        <span class="social-icon">f</span>
+        <span>Weiter mit Facebook</span>
+      </button>
+    </div>
+
+    <!-- Mit E-Mail fortfahren : juste déco pour l’instant -->
+    <p class="auth-footer">
+      Noch kein Konto?
+      <span class="link" (click)="goRegister()">Mit E-Mail fortfahren</span>
+    </p>
+  </div>
+</div>
