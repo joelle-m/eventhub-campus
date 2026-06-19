@@ -10,10 +10,14 @@ import swaggerUi from 'swagger-ui-express';
 import { swaggerSpec } from './swagger';
 import app from './app';
 
-const port = 3000;
+const port = process.env.PORT || 3000;
 
 app.use(cors({
-  origin: 'http://localhost:4200',
+  origin: [
+    'http://localhost:4200',
+    'http://localhost:4300',
+    'https://eventhub-campus.netlify.app'
+  ],
   credentials: true
 }));
 
@@ -41,6 +45,6 @@ app.use((err: Error, req: Request, res: Response, next: NextFunction) => {
 });
 
 app.listen(port, () => {
-  console.log(` Backend server is running at http://localhost:${port}`);
+  console.log(`Backend server is running on port ${port}`);
 });
 
